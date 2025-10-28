@@ -3,47 +3,30 @@ import { Product } from "../data";
 
 interface CartProps {
   cart: Product[];
-  onRemove: (id: number) => void;
 }
 
-const Cart: React.FC<CartProps> = ({ cart, onRemove }) => {
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
+const Cart: React.FC<CartProps> = ({ cart }) => {
+  const total = cart.reduce((sum, product) => sum + product.price, 0);
 
   return (
-    <div
-      style={{
-        marginTop: "30px",
-        borderTop: "2px solid #f2a7c2",
-        paddingTop: "10px",
-      }}
-    >
-      <h2 style={{ color: "#d63384" }}>🛍️ Keranjang</h2>
+    <div className="bg-white shadow-md rounded-2xl p-4 mt-6">
+      <h2 className="text-xl font-bold text-pink-600 mb-2">🛒 Keranjang</h2>
       {cart.length === 0 ? (
-        <p>Belum ada produk di keranjang</p>
+        <p className="text-gray-500">Keranjang masih kosong</p>
       ) : (
-        <ul>
-          {cart.map((item) => (
-            <li key={item.id} style={{ marginBottom: "5px" }}>
-              {item.name} - Rp {item.price.toLocaleString()}{" "}
-              <button
-                onClick={() => onRemove(item.id)}
-                style={{
-                  backgroundColor: "red",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "5px",
-                  padding: "2px 6px",
-                  marginLeft: "10px",
-                  cursor: "pointer",
-                }}
-              >
-                Hapus
-              </button>
+        <ul className="divide-y divide-gray-200">
+          {cart.map((product, index) => (
+            <li key={index} className="py-2 flex justify-between">
+              <span>{product.name}</span>
+              <span>Rp {product.price.toLocaleString()}</span>
             </li>
           ))}
         </ul>
       )}
-      <p style={{ fontWeight: "bold" }}>Total: Rp {total.toLocaleString()}</p>
+      <hr className="my-2" />
+      <p className="font-semibold">
+        Total: Rp {total.toLocaleString()}
+      </p>
     </div>
   );
 };

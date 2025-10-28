@@ -8,33 +8,19 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
   return (
-    <div
-      style={{
-        border: "1px solid #f2a7c2",
-        borderRadius: "10px",
-        padding: "10px",
-        textAlign: "center",
-        background: "#fff0f6",
-      }}
-    >
+    <div className="bg-pink-100 rounded-2xl shadow-lg p-4 text-center hover:scale-105 transition">
       <img
         src={product.image}
         alt={product.name}
-        style={{ width: "100%", borderRadius: "8px" }}
+        className="w-full h-48 object-cover rounded-xl"
       />
-      <h3>{product.name}</h3>
-      <p>Rp {product.price.toLocaleString()}</p>
+      <h2 className="mt-2 text-lg font-semibold text-pink-700">
+        {product.name}
+      </h2>
+      <p className="text-gray-600">Rp {product.price.toLocaleString()}</p>
       <button
         onClick={() => onAddToCart(product)}
-        style={{
-          backgroundColor: "#d63384",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          padding: "8px 12px",
-          cursor: "pointer",
-          marginTop: "5px",
-        }}
+        className="mt-3 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-full"
       >
         Tambah ke Keranjang
       </button>

@@ -1,38 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
+import ProductList from "./components/ProductList";
+import Cart from "./components/Cart";
 import { products } from "./data";
 
 export default function App() {
+  const [cart, setCart] = useState<typeof products>([]);
+
+  const handleAddToCart = (product: (typeof products)[0]) => {
+    setCart([...cart, product]);
+  };
+
   return (
-    <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
-      <h1>Beauty Store</h1>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "20px",
-          marginTop: "20px",
-        }}
-      >
-        {products.map((product) => (
-          <div
-            key={product.id}
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: "10px",
-              padding: "10px",
-              textAlign: "center",
-            }}
-          >
-            <img
-              src={product.image}
-              alt={product.name}
-              style={{ width: "100%", borderRadius: "8px" }}
-            />
-            <h3>{product.name}</h3>
-            <p>Rp {product.price.toLocaleString()}</p>
-          </div>
-        ))}
-      </div>
+    <div className="min-h-screen bg-pink-50 p-6">
+      <h1 className="text-3xl font-bold text-pink-600 text-center mb-6">
+        PingkyShop
+      </h1>
+      <ProductList products={products} onAddToCart={handleAddToCart} />
+      <Cart cart={cart} />
     </div>
   );
 }
